@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report SEO — HostessWing — Luglio 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --violet:#9D4EDD; --violet-light:#F3E8FF; --violet-mid:#C084FC; --violet-dark:#6B21A8;
+    --magenta:#E91E8C; --magenta-light:#FCE7F3; --magenta-dark:#9D174D;
+    --text:#1a1a1a; --muted:#6b7280; --border:#e5e7eb; --bg:#f9fafb; --white:#ffffff;
+    --green:#16a34a; --red:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
+  .page{max-width:980px;margin:0 auto;padding:40px 24px 80px;}
+
+  /* HEADER */
+  .header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:3px solid;}
+  .header{border-image:linear-gradient(90deg,var(--violet),var(--magenta)) 1;}
+  .logo-bar{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .logo-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--magenta));}
+  .logo-text{font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--violet);text-transform:uppercase;}
+  .header h1{font-size:26px;font-weight:700;line-height:1.2;}
+  .header h1 span{background:linear-gradient(90deg,var(--violet),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .header-meta{font-size:13px;color:var(--muted);margin-top:5px;}
+  .header-right{text-align:right;}
+  .pl{font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--muted);text-transform:uppercase;}
+  .pv{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;}
+
+  /* KPI */
+  .kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px;}
+  .kpi{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px 15px 14px;position:relative;overflow:hidden;}
+  .kpi.hi::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--violet),var(--magenta));}
+  .kpi.hi{border-color:var(--violet);}
+  .kpi.mg::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--magenta);}
+  .kpi.mg{border-color:var(--magenta);}
+  .kl{font-size:10px;font-weight:700;letter-spacing:0.07em;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+  .kv{font-size:24px;font-weight:700;line-height:1;}
+  .kpi.hi .kv{background:linear-gradient(90deg,var(--violet),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .kpi.mg .kv{color:var(--magenta);}
+  .ks{font-size:11px;color:var(--muted);margin-top:4px;}
+  .tu{font-size:11px;font-weight:700;color:var(--green);margin-top:4px;}
+  .td{font-size:11px;font-weight:700;color:var(--red);margin-top:4px;}
+  .tn{font-size:11px;font-weight:600;color:var(--muted);margin-top:4px;}
+
+  /* NOTE BOX */
+  .note-box{border-left:3px solid var(--magenta);background:var(--magenta-light);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:36px;font-size:13px;color:var(--magenta-dark);line-height:1.5;}
+  .note-box strong{font-weight:700;}
+
+  /* SECTIONS */
+  .section{margin-bottom:40px;}
+  .sh{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .sn{width:23px;height:23px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--magenta));color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .st{font-size:15px;font-weight:700;}
+  .ss{font-size:12px;color:var(--muted);margin-left:auto;}
+
+  /* CALLOUT */
+  .callout{border-left:3px solid var(--violet);background:var(--violet-light);border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:16px;font-size:13px;color:var(--violet-dark);line-height:1.5;}
+  .callout.mg{border-color:var(--magenta);background:var(--magenta-light);color:var(--magenta-dark);}
+  .callout strong{font-weight:700;}
+
+  /* CHART */
+  .chart-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:22px;}
+  .chart-wrap{position:relative;width:100%;height:280px;}
+  .cleg{display:flex;gap:20px;margin-top:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;}
+  .li{display:flex;align-items:center;gap:6px;}
+  .ld{width:20px;height:3px;border-radius:2px;display:inline-block;}
+
+  /* TABLES */
+  .table-card{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  thead tr{background:var(--violet-light);}
+  thead th{font-size:10px;font-weight:700;letter-spacing:0.07em;color:var(--violet-dark);text-transform:uppercase;padding:11px 13px;text-align:left;}
+  thead th.r{text-align:right;}
+  tbody tr{border-top:1px solid var(--border);}
+  tbody tr:hover{background:#fdf4ff;}
+  td{padding:10px 13px;font-size:13px;vertical-align:middle;}
+  td.r{text-align:right;color:var(--muted);}
+  .pn{font-weight:600;color:var(--violet-dark);display:block;}
+  .pu{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .br{display:flex;align-items:center;gap:7px;}
+  .bb{flex:1;height:6px;background:var(--violet-light);border-radius:3px;overflow:hidden;}
+  .bf{height:100%;background:linear-gradient(90deg,var(--violet),var(--magenta));border-radius:3px;}
+  .bn{font-size:12px;font-weight:600;min-width:36px;text-align:right;}
+
+  /* BADGES */
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:21px;border-radius:4px;font-size:11px;font-weight:700;padding:0 4px;}
+  .b1{background:#fef9c3;color:#854d0e;}
+  .b2{background:#dcfce7;color:#166534;}
+  .b3{background:var(--violet-light);color:var(--violet-dark);}
+  .bx{background:#f3f4f6;color:#4b5563;}
+  .delta-up{background:#dcfce7;color:#166534;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;}
+  .delta-down{background:#fee2e2;color:#991b1b;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;}
+  .delta-flat{background:#f3f4f6;color:#6b7280;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;}
+  .delta-new{background:#fef9c3;color:#854d0e;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700;}
+  .ch{color:var(--green);font-weight:700;}
+  .cm{color:var(--violet);font-weight:600;}
+  .cl{color:var(--muted);}
+
+  /* INSIGHT */
+  .insight{background:var(--magenta-light);border:1px solid #fbcfe8;border-radius:8px;padding:14px 16px;font-size:13px;color:var(--magenta-dark);line-height:1.6;}
+  .insight strong{font-weight:700;}
+
+  /* GSC NOTE */
+  .gsc-note{background:#f8fafc;border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+  .gsc-note strong{color:var(--text);}
+
+  /* COMMENT CARDS */
+  .comment-grid{display:flex;flex-direction:column;gap:10px;}
+  .comment-card{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+  .cc-head{display:flex;align-items:center;gap:10px;padding:10px 15px;border-bottom:1px solid var(--border);}
+  .cc-name{font-weight:600;color:var(--violet-dark);font-size:13px;}
+  .cc-url{font-size:11px;color:var(--muted);margin-left:2px;}
+  .pill{margin-left:auto;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+  .pill-up{background:#dcfce7;color:#166534;}
+  .pill-down{background:#fee2e2;color:#991b1b;}
+  .pill-flat{background:#f3f4f6;color:#6b7280;}
+  .pill-warn{background:#fef3c7;color:#92400e;}
+  .cc-body{padding:12px 15px;font-size:13px;color:var(--text);line-height:1.55;}
+
+  /* FOOTER */
+  .footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  .fb{font-size:12px;font-weight:700;background:linear-gradient(90deg,var(--violet),var(--magenta));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .fn{font-size:11px;color:var(--muted);}
+
+  @media(max-width:700px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .header{flex-direction:column;gap:10px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <div class="logo-bar"><div class="logo-dot"></div><span class="logo-text">Report SEO</span></div>
+    <h1><span>HostessWing</span></h1>
+    <div class="header-meta">Blog non-branded · Traffico organico</div>
+  </div>
+  <div class="header-right">
+    <div class="pl">Periodo analisi</div>
+    <div class="pv">15 giu – 12 lug 2026</div>
+    <div class="pl" style="margin-top:10px;">Grafico andamento</div>
+    <div class="pv">Lug 2025 – Lug 2026</div>
+  </div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="kpi-grid">
+  <div class="kpi hi"><div class="kl">Click blog (28gg)</div><div class="kv">357</div><div class="td">▼ -19% vs periodo prec.</div></div>
+  <div class="kpi"><div class="kl">Impressioni blog</div><div class="kv">125K</div><div class="tu">▲ +18% vs periodo prec.</div></div>
+  <div class="kpi"><div class="kl">CTR medio blog</div><div class="kv">1.85%</div><div class="ks">Su pagine con click > 0</div></div>
+  <div class="kpi"><div class="kl">Posizione media</div><div class="kv">8.9</div><div class="td">▼ Da 8.2 (peggiorata)</div></div>
+  <div class="kpi mg"><div class="kl">Homepage branded</div><div class="kv">18.1K</div><div class="tu">▲ +10% vs periodo prec.</div></div>
+</div>
+
+<div class="note-box">
+  <strong>SEO title homepage aggiornato l'1 luglio 2026</strong> — primi segnali positivi: il CTR homepage nel periodo è già in crescita (36,52% vs 35,04% del periodo precedente), pur essendo il nuovo title attivo solo per gli ultimi 12 giorni della finestra di confronto.
+</div>
+
+<!-- SECTION 1 — 12 MESI -->
+<div class="section">
+  <div class="sh"><div class="sn">1</div><div class="st">Andamento traffico — 12 mesi (sito intero)</div><div class="ss">Click giornalieri · lug 2025 – lug 2026</div></div>
+  <div class="callout">Il sito ha toccato il picco a <strong>marzo 2026 (~905 click/giorno)</strong>, per poi scendere fino a maggio (<strong>~560 click/giorno</strong>) — calo già attribuito alla cannibalizzazione delle keyword branded lato Google Ads, come discusso in precedenza. A giugno–luglio il trend sembra risalire (~640–655 click/giorno). <strong>Da verificare:</strong> se nello stesso periodo è diminuita anche la spesa/i click su Google Ads sulle keyword branded — dato non incluso in questo export.</div>
+  <div class="chart-card">
+    <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
+    <div class="cleg">
+      <span class="li"><span class="ld" style="background:#d1d5db;height:8px;border-radius:2px;"></span>Lug–Ago 2025</span>
+      <span class="li"><span class="ld" style="background:#C084FC;"></span>Set–Dic 2025</span>
+      <span class="li"><span class="ld" style="background:#9D4EDD;"></span>Gen–Mar 2026 (picco)</span>
+      <span class="li"><span class="ld" style="background:#E91E8C;"></span>Apr–Lug 2026</span>
+      <span class="li"><span class="ld" style="background:#6B21A8;"></span>Media 7gg</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2 — PAGINE NON-BRANDED -->
+<div class="section">
+  <div class="sh"><div class="sn">2</div><div class="st">Pagine blog non-branded — confronto 28 giorni</div><div class="ss">15 giu–12 lug 2026 vs periodo precedente</div></div>
+  <div class="callout">Escluse homepage, login, pagine /en/, blog root e URL branded/utm. Foco sul traffico organico reale acquisito attraverso il blog.</div>
+  <div class="table-card">
+    <table>
+      <thead><tr>
+        <th style="width:33%"># Pagina</th>
+        <th style="width:22%">Click (28gg)</th>
+        <th class="r" style="width:10%">Δ</th>
+        <th class="r" style="width:15%">Impressioni</th>
+        <th class="r" style="width:10%">CTR</th>
+        <th class="r" style="width:10%">Posiz.</th>
+      </tr></thead>
+      <tbody id="pages-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 3 — COMMENTI PER PAGINA -->
+<div class="section">
+  <div class="sh"><div class="sn">3</div><div class="st">Commenti per pagina</div><div class="ss">Top 15 pagine non-branded</div></div>
+  <div class="comment-grid" id="comments-grid"></div>
+</div>
+
+<!-- SECTION 4 — KEYWORD NON-BRANDED -->
+<div class="section">
+  <div class="sh"><div class="sn">4</div><div class="st">Keyword non-branded principali</div><div class="ss">Ultimi 28 giorni · Escluse varianti branded</div></div>
+  <div class="gsc-note"><strong>Nota GSC:</strong> I dati tendono a essere imprecisi su keyword a basso volume — molte query non vengono nemmeno riportate. Più che il numero assoluto di click, conta la visibilità organica che si sta costruendo su questi termini.</div>
+  <div class="insight" style="margin-bottom:16px;">
+    Il cluster <strong>wing woman / wingwoman</strong> resta il pilastro del traffico non-branded (~141 click), con CTR eccellenti (13–16%). Da segnalare <strong>"escort wing"</strong> con CTR anomalo del 66,67% in posizione 1.60 — probabile query di transizione da chi già conosce il brand. Il cluster <strong>accompagnatrici</strong> mostra crescita di impressioni ma volumi ancora contenuti.
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr>
+        <th style="width:42%"># Keyword</th>
+        <th class="r" style="width:12%">Click</th>
+        <th class="r" style="width:17%">Impressioni</th>
+        <th class="r" style="width:13%">CTR</th>
+        <th class="r" style="width:16%">Posizione</th>
+      </tr></thead>
+      <tbody id="kw-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fb">hostesswing.com</div>
+  <div class="fn">Fonte: Google Search Console · Generato il 14 luglio 2026</div>
+</div>
+
+</div>
+
+<script>
+// ─── PAGES DATA (Top 15 non-branded) ───
+const pages = [
+  {name:"Sugar Daddy App (tag)",url:"/tag/sugar-daddy-app/",lc:104,pc:126,impr:18818,ctr:"0.55%",pos:1.04,ppos:1.06,
+   comment:"Pagina già in prima posizione: impressioni in crescita (+8%, oltre 18.800) ma CTR in leggera flessione. Variazione fisiologica per una pagina già satura in SERP.", pill:"flat"},
+  {name:"Chi Siamo",url:"/chi-siamo/",lc:54,pc:43,impr:24695,ctr:"0.22%",pos:1.33,ppos:1.90,
+   comment:"Crescita solida (+26%), posizione migliorata e impressioni in aumento (+21%, quasi 24.700). Pagina di trust che converte bene il traffico brand-adjacent.", pill:"up"},
+  {name:"Hostess per Cene",url:"/hostess-cene/",lc:45,pc:53,impr:19143,ctr:"0.24%",pos:1.59,ppos:1.66,
+   comment:"Click in leggero calo nonostante +14% impressioni (oltre 19.100) e posizione stabile; CTR sceso da 0,31% a 0,24% — con questo volume di impressioni vale la pena rivedere title e meta.", pill:"down"},
+  {name:"Wing Woman",url:"/wing-woman/",lc:24,pc:18,impr:9793,ctr:"0.25%",pos:1.58,ppos:3.30,
+   comment:"Crescita forte (+33%) trainata da balzo di posizione (da 3.30 a 1.58) ed esplosione di impressioni (+248%, quasi 9.800). Pagina cardine del brand in forte ascesa.", pill:"up"},
+  {name:"Accompagnatrice per Cene (tag)",url:"/tag/accompagnatrice-per-cene/",lc:20,pc:29,impr:16490,ctr:"0.12%",pos:1.08,ppos:1.41,
+   comment:"Click in calo nonostante +10% impressioni (oltre 16.400); CTR sceso (0,12% da 0,19%) — pagina ad alto volume, utile rivedere title/meta per recuperare click.", pill:"down"},
+  {name:"Agenzia Hostess Roma",url:"/agenzia-hostess-roma/",lc:19,pc:18,impr:7527,ctr:"0.25%",pos:5.40,ppos:6.42,
+   comment:"Click sostanzialmente stabili con meno impressioni ma posizione migliorata (5.40 da 6.42) — buon segnale di efficienza sulla query.", pill:"up"},
+  {name:"Prezzi Crediti",url:"/prezzi-crediti/",lc:14,pc:9,impr:4395,ctr:"0.32%",pos:1.56,ppos:6.06,
+   comment:"Salto enorme di visibilità: da posizione 6.06 a 1.56, impressioni +693%. Probabile ottimizzazione recente, da monitorare nel prossimo periodo per confermare il trend.", pill:"up"},
+  {name:"Dove trovare uomini ricchi",url:"/dove-trovare-uomini-ricchi-guida-pratica/",lc:14,pc:46,impr:817,ctr:"1.71%",pos:9.14,ppos:7.23,
+   comment:"Click e posizione in flessione (da 46 a 14, posizione da 7.23 a 9.14) su un volume contenuto di impressioni (circa 800–1.400) — da monitorare ma non prioritaria vista la base ridotta.", pill:"down"},
+  {name:"Agenzia Hostess Milano",url:"/agenzia-hostess-milano/",lc:10,pc:10,impr:5673,ctr:"0.18%",pos:1.69,ppos:4.79,
+   comment:"Click stabili ma forte balzo di visibilità (+300% impressioni, da 1.417 a 5.673) e posizione — segnale positivo per il prossimo periodo.", pill:"up"},
+  {name:"Wing Hostess — cosa fa",url:"/wing-hostess-cosa-fa/",lc:10,pc:7,impr:3321,ctr:"0.30%",pos:2.41,ppos:7.34,
+   comment:"Crescita costante (+43%) con impressioni in forte aumento (+452%) — pagina informativa che guadagna terreno rapidamente.", pill:"up"},
+  {name:"Come Funziona HostessWing",url:"/come-funziona-hostesswing/",lc:8,pc:16,impr:6829,ctr:"0.12%",pos:1.71,ppos:1.54,
+   comment:"Click dimezzati (da 16 a 8) su un volume di 7–8.000 impressioni, posizione sostanzialmente stabile in top 2 — variazione su numeri contenuti, non richiede azione immediata.", pill:"flat"},
+  {name:"Hostess Cubista Discoteca",url:"/hostess-cubista-discoteca/",lc:7,pc:7,impr:3485,ctr:"0.20%",pos:6.27,ppos:7.48,
+   comment:"Click stabili, ma forte crescita di visibilità (+329% impressioni) — segnale di ranking in miglioramento.", pill:"flat"},
+  {name:"Alternative Tinder Italia",url:"/alternative-tinder-italia/",lc:6,pc:3,impr:126,ctr:"4.76%",pos:13.80,ppos:10.71,
+   comment:"Click raddoppiati (da 3 a 6) su un volume contenuto di impressioni (126, in calo da 353) — variazione su base ridotta, CTR comunque ottimo (4,76%).", pill:"flat"},
+  {name:"Siti Incontri Seri",url:"/siti-incontri-seri/",lc:5,pc:11,impr:284,ctr:"1.76%",pos:8.14,ppos:4.35,
+   comment:"Click e impressioni in calo su una pagina a basso volume (284 impressioni, da 1.218) — variazione su numeri ridotti, non prioritaria.", pill:"flat"},
+  {name:"Diventa una Wing",url:"/diventa-una-wing/",lc:4,pc:16,impr:1498,ctr:"0.27%",pos:2.41,ppos:5.36,
+   comment:"Click e impressioni in calo (da 5.659 a 1.498 impressioni) nonostante la posizione migliorata (2.41 da 5.36) — probabile calo stagionale dell'interesse sul topic, volumi comunque ridotti.", pill:"flat"},
+];
+
+const maxC = pages[0].lc;
+const pb = document.getElementById('pages-body');
+pages.forEach((p,i) => {
+  let delta, dbadge;
+  if (p.pc === 0) { delta = 'NEW'; dbadge = 'delta-new'; }
+  else {
+    const d = Math.round((p.lc - p.pc) / p.pc * 100);
+    delta = (d > 0 ? '+' : '') + d + '%';
+    dbadge = d > 10 ? 'delta-up' : d < -10 ? 'delta-down' : 'delta-flat';
+  }
+  const pct = Math.round(p.lc / maxC * 100);
+  const pc = p.pos <= 1.5 ? 'b1' : p.pos <= 3 ? 'b2' : p.pos <= 5 ? 'b3' : 'bx';
+  const posDelta = p.ppos > 0 ? (p.pos < p.ppos ? `<span style="color:var(--green);font-size:10px;">▲</span>` : p.pos > p.ppos ? `<span style="color:var(--red);font-size:10px;">▼</span>` : '') : '';
+  const cn = parseFloat(p.ctr);
+  const cc = cn >= 5 ? 'ch' : cn >= 1 ? 'cm' : 'cl';
+
+  pb.innerHTML += `<tr>
+    <td><span style="font-size:10px;color:var(--muted);margin-right:5px;">${i+1}</span><span class="pn">${p.name}</span><span class="pu">blog.hostesswing.com${p.url}</span></td>
+    <td>
+      <div class="br"><div class="bb"><div class="bf" style="width:${pct}%"></div></div><span class="bn">${p.lc}</span></div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px;">da ${p.pc}</div>
+    </td>
+    <td class="r"><span class="${dbadge}">${delta}</span></td>
+    <td class="r">${p.impr.toLocaleString('it-IT')}</td>
+    <td class="r"><span class="${cc}">${p.ctr}</span></td>
+    <td class="r"><span class="badge ${pc}">${p.pos.toFixed(2)}</span>${posDelta}</td>
+  </tr>`;
+});
+
+// ─── COMMENT CARDS ───
+const cg = document.getElementById('comments-grid');
+const pillLabel = {up:'▲ In crescita', down:'▼ In calo', flat:'● Stabile'};
+pages.forEach((p,i) => {
+  cg.innerHTML += `<div class="comment-card">
+    <div class="cc-head">
+      <span style="font-size:10px;color:var(--muted);">${i+1}</span>
+      <span class="cc-name">${p.name}</span>
+      <span class="cc-url">blog.hostesswing.com${p.url}</span>
+      <span class="pill pill-${p.pill}">${pillLabel[p.pill]}</span>
+    </div>
+    <div class="cc-body">${p.comment}</div>
+  </div>`;
+});
+
+// ─── KEYWORD DATA ───
+const kws = [
+  {q:"wingwoman",c:82,i:526,ctr:"15.59%",p:3.09},
+  {q:"wing woman",c:59,i:430,ctr:"13.72%",p:3.52},
+  {q:"hostess",c:10,i:77,ctr:"12.99%",p:24.29},
+  {q:"escort wing",c:10,i:15,ctr:"66.67%",p:1.60},
+  {q:"accompagnatrici",c:4,i:107,ctr:"3.74%",p:12.85},
+  {q:"wing girl",c:4,i:26,ctr:"15.38%",p:3.38},
+  {q:"sito accompagnatrici",c:4,i:21,ctr:"19.05%",p:5.62},
+  {q:"accompagnatrici per cene",c:4,i:13,ctr:"30.77%",p:7.85},
+  {q:"siti per accompagnatrici",c:3,i:17,ctr:"17.65%",p:6.06},
+  {q:"wing girls",c:3,i:7,ctr:"42.86%",p:2.57},
+  {q:"wings girls",c:3,i:8,ctr:"37.50%",p:3.00},
+  {q:"hostess per cene",c:3,i:30,ctr:"10.00%",p:9.43},
+  {q:"wing woman milano",c:3,i:18,ctr:"16.67%",p:11.67},
+  {q:"wing women",c:3,i:60,ctr:"5.00%",p:4.02},
+  {q:"prostitute siti",c:2,i:13,ctr:"15.38%",p:8.85},
+  {q:"escort girls roma",c:2,i:2,ctr:"100.00%",p:6.50},
+  {q:"escort di lusso bologna",c:2,i:2,ctr:"100.00%",p:4.50},
+  {q:"escorts torino",c:2,i:9,ctr:"22.22%",p:10.00},
+  {q:"agenzia accompagnatrici",c:2,i:14,ctr:"14.29%",p:9.07},
+  {q:"escort girl roma",c:2,i:17,ctr:"11.76%",p:7.47},
+];
+
+const kb = document.getElementById('kw-body');
+kws.forEach((q,i) => {
+  const pc = q.p <= 1.5 ? 'b1' : q.p <= 3 ? 'b2' : q.p <= 6 ? 'b3' : 'bx';
+  const cn = parseFloat(q.ctr);
+  const cc = cn >= 10 ? 'ch' : cn >= 2 ? 'cm' : 'cl';
+  kb.innerHTML += `<tr>
+    <td><span style="font-size:10px;color:var(--muted);margin-right:5px;">${i+1}</span><strong>${q.q}</strong></td>
+    <td class="r" style="font-weight:600;">${q.c}</td>
+    <td class="r">${q.i.toLocaleString('it-IT')}</td>
+    <td class="r"><span class="${cc}">${q.ctr}</span></td>
+    <td class="r"><span class="badge ${pc}">${q.p.toFixed(2)}</span></td>
+  </tr>`;
+});
+
+// ─── 12-MONTH CHART ───
+const allClicks = [531,565,501,587,602,520,478,545,640,719,612,652,759,578,672,739,667,623,481,385,339,435,501,544,473,548,496,451,440,474,461,360,375,320,404,420,425,398,492,537,630,475,425,533,500,548,460,397,438,470,554,618,614,629,549,532,552,565,663,593,560,518,452,485,585,530,575,540,494,564,578,666,677,629,594,586,518,590,631,633,554,628,543,492,617,636,610,579,556,570,471,515,734,576,707,607,521,486,585,669,613,577,570,594,577,658,697,661,593,668,598,516,696,605,682,651,733,632,552,636,644,665,629,616,646,628,710,777,810,628,682,662,631,711,716,707,636,635,622,520,619,779,800,662,662,672,592,633,697,771,700,734,715,584,750,738,745,620,742,719,684,772,698,706,549,620,667,748,744,774,645,509,534,814,728,812,807,857,890,768,848,861,867,941,948,883,879,918,888,951,912,966,914,938,957,795,891,902,895,820,896,870,778,846,994,969,845,764,799,670,729,778,820,879,830,746,604,748,937,870,880,870,815,704,814,1092,1113,1016,834,831,729,897,1021,1066,996,899,850,711,687,978,1098,1074,1038,941,814,761,955,955,887,885,868,750,840,953,1131,979,978,858,730,749,937,769,946,871,898,849,858,976,1162,1100,996,1073,781,933,1018,922,749,782,669,621,583,676,622,627,585,612,515,585,646,533,511,494,378,439,435,621,643,614,493,622,500,579,630,602,479,605,595,547,579,695,678,557,527,535,423,528,591,611,601,654,541,474,577,607,658,736,772,697,509,644,743,728,571,505,481,508,587,659,729,684,666,582,636,628,789,664,659,691,691,518,512,655,727,551,564,575,486,551,579,609,726,766,855,719,876];
+
+function rollingAvg(data, w) {
+  return data.map((v,i) => {
+    const s = Math.max(0, i - w + 1);
+    const sl = data.slice(s, i+1);
+    return Math.round(sl.reduce((a,b) => a+b,0) / sl.length);
+  });
+}
+const avg7 = rollingAvg(allClicks, 7);
+
+// Phase boundaries (day index from 2025-07-13):
+// Lug-Ago 2025: 0-49 | Set-Dic 2025: 50-171 | Gen-Mar 2026: 172-261 | Apr-Lug 2026: 262-364
+const phaseColors = allClicks.map((_,i) => {
+  if (i < 50) return 'rgba(209,213,219,0.85)';
+  if (i < 172) return 'rgba(192,132,252,0.85)';
+  if (i < 262) return 'rgba(157,78,221,0.85)';
+  return 'rgba(233,30,140,0.85)';
+});
+
+const monthNames = ['Lug 25','Ago 25','Set 25','Ott 25','Nov 25','Dic 25','Gen 26','Feb 26','Mar 26','Apr 26','Mag 26','Giu 26','Lug 26'];
+const monthStarts = [0,19,50,80,111,141,172,203,231,262,292,323,353];
+const labels = allClicks.map((_,i) => {
+  const idx = monthStarts.indexOf(i);
+  return idx >= 0 ? monthNames[idx] : '';
+});
+
+const ctx = document.getElementById('mainChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [
+      {type:'bar', label:'Click giornalieri', data:allClicks, backgroundColor:phaseColors, borderWidth:0, barPercentage:0.9, categoryPercentage:0.95, order:2},
+      {type:'line', label:'Media 7gg', data:avg7, borderColor:'#6B21A8', borderWidth:2, pointRadius:0, tension:0.4, fill:false, order:1}
+    ]
+  },
+  options: {
+    responsive:true,
+    maintainAspectRatio:false,
+    interaction:{mode:'index',intersect:false},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:'#fff', borderColor:'#e5e7eb', borderWidth:1,
+        titleColor:'#1a1a1a', bodyColor:'#6b7280', padding:10,
+        callbacks:{
+          title: items => {
+            const i = items[0].dataIndex;
+            const mi = monthStarts.indexOf(i);
+            return mi >= 0 ? monthNames[mi] : `Giorno ${i+1}`;
+          },
+          label: c => {
+            if (c.dataset.type === 'line') return ` Media 7gg: ${c.parsed.y} click`;
+            return ` Giornalieri: ${c.parsed.y} click`;
+          }
+        }
+      }
+    },
+    scales:{
+      x:{
+        grid:{display:false},
+        ticks:{color:'#9ca3af', font:{size:10}, maxRotation:0, autoSkip:false,
+          callback:(val,idx) => labels[idx] || null},
+        border:{color:'#e5e7eb'}
+      },
+      y:{
+        min:0, max:1300,
+        grid:{color:'#f3f4f6', drawBorder:false},
+        ticks:{color:'#9ca3af', font:{size:11}, stepSize:200},
+        border:{display:false}
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
